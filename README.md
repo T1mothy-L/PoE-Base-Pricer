@@ -30,6 +30,15 @@ export POE2_LEAGUE="Standard"      # optional
 export POE2_CONTACT="you@example.com"  # optional
 ```
 
+Other optional settings (in `.env` or the environment):
+
+- `POE2_SKIP_EXALTED=1`: skip exalt-priced listings and start at chaos.
+- `POE2_RATE_TARGET=0.8`: share of each rate-limit tier the tracker may use. Pacing is read from GGG's `X-Rate-Limit-*` headers on every response, so it adapts if GGG changes the limits. Short tiers (up to 300s) are paced evenly; longer tiers (e.g. 600 searches per 6h) only make it wait once usage reaches the target.
+- `POE2_ITEMS_FILE`: alternative items file (default `items.json`).
+- `POE2_FANOUT=0`: disable the ilvl 82 -> 81 fan-out.
+
+Each run also writes `report.txt` (gitignored): bases bucketed S (>= 1d), A (>= 0.5d), B (>= 0.2d), C (the rest), plus every bucket change since the previous run. Rebuild it any time with `python price_report.py`. `python analyze_bases.py` lists bases that were expensive for stretches of a league.
+
 Edit `items.json` to add bases. Same `base` can appear twice with different `min_ilvl`:
 
 ```json
@@ -143,7 +152,7 @@ Routine sandboxes run on cloud-provider IPs, which GGG's trade API rejects with 
 
 - **`HTTP 403` from the trade API on a cloud runner (Routine, GitHub Actions, etc.)** — GGG is blocking the source IP. Run the tracker locally via Task Scheduler instead; see "Running on a schedule" above.
 - **`HTTP 403` from a residential IP** — `POESESSID` is stale or wrong. Re-export from devtools.
-- **`HTTP 404` from poe2scout** — `SCOUT_REALM_PATH` in the script may need updating; check `https://poe2scout.com/api/Realms` for the current value.
+- **`HTTP 404` from poe2scout** — `SCOUT_REALM_PATH` in the script may need updating; check `https://api.poe2scout.com/Realms` for the current value.
 - **Banned (1800s remaining)** — you hit the 60/300s tier. Should not happen with default pacing; check for concurrent runs.
 - **"no listings" for an item** — likely a misspelled base name in `items.json`. Verify on `https://www.pathofexile.com/trade2`.
 

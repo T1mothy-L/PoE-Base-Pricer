@@ -63,6 +63,13 @@ USER_AGENT = (
 # skip the query. The previous manual `exclude` field is gone — auto-skip
 # subsumes every case it covered.
 CURRENCIES = ["exalted", "chaos", "annul", "divine"]
+# POE2_SKIP_EXALTED=1 drops the exalted query and starts at chaos, so listings
+# priced in exalts are never seen. Saves a search per base when anything under
+# 1 chaos is junk anyway, but a base mostly listed in exalts above 1c will read
+# higher than it really is, and num_listings won't count exalt listings.
+SKIP_EXALTED = os.environ.get("POE2_SKIP_EXALTED", "0") == "1"
+if SKIP_EXALTED:
+    CURRENCIES = [c for c in CURRENCIES if c != "exalted"]
 TOP_N_PER_CURRENCY = 10        # cheapest hashes pulled per currency
 TOP_N_COMBINED = 10            # cheapest after conversion (used by auto-skip)
 # Price selection: take the 2nd-cheapest converted listing to dodge a single
@@ -79,16 +86,19 @@ SECOND_LOWEST_MIN_LISTINGS = 40
 FANOUT_82_TO_80_DIVINE_THRESHOLD = 0.3
 FANOUT_LOWER_ILVL = 81
 
-# Per-request pacing (search + fetch share GGG's `Ip` budget). GGG sends
-# scripts a tighter 300s bucket (30) than browsers (60), so we look at
-# the first response to figure out which one we're in and lock the
-# interval accordingly. By design, both values put us very close to the
-# limit -- we keep the per-base log line + RateLimitBanned auto-pause as
-# the safety net, but skip the 80% warn-print since "near limit" is the
-# normal operating point.
-INTERVAL_FOR_TIGHT_BUCKET = 10.5  # 30/300s -> 28.6 reqs/300s = 95% of budget
-INTERVAL_FOR_LOOSE_BUCKET = 6.0   # 60/300s -> 50.0 reqs/300s = 83% of budget
-LOOSE_BUCKET_LIMIT = 60           # threshold to flip to the looser interval
+# Per-request pacing. Search and fetch are metered by separate GGG policies,
+# so each endpoint is paced on its own. Nothing is hardcoded to GGG's current
+# numbers: every response's X-Rate-Limit-* headers give hits:window for each
+# tier, and the interval is the slowest window / (hits * RATE_LIMIT_TARGET)
+# across the short tiers (window <= SMOOTH_PACING_MAX_WINDOW), so we sit at
+# RATE_LIMIT_TARGET of the binding short tier whatever GGG changes them to.
+# Long tiers (e.g. 600 per 6h) are not paced evenly -- one run uses a fraction
+# of them -- but no tier is ever allowed above RATE_LIMIT_TARGET: if any tier's
+# used count reaches target (e.g. you were using the trade site, or several
+# runs back to back), we wait for it to drain back down before sending more.
+RATE_LIMIT_TARGET = float(os.environ.get("POE2_RATE_TARGET", "0.8"))
+SMOOTH_PACING_MAX_WINDOW = 300
+DEFAULT_INTERVAL = 10.5  # used until the first response reveals the limits
 
 # After the full items.json pass, any item that hit an HTTP/network error gets
 # one more attempt. We wait this long first to let a transient blip clear.
@@ -96,9 +106,12 @@ TRADE_RETRY_WAIT = 30  # seconds
 
 # File paths (alongside this script)
 ROOT = Path(__file__).parent
-ITEMS_PATH = ROOT / "items.json"
+ITEMS_PATH = ROOT / os.environ.get("POE2_ITEMS_FILE", "items.json")
+# Set POE2_FANOUT=0 to query only the ilvls listed in the items file.
+FANOUT_ENABLED = os.environ.get("POE2_FANOUT", "1") != "0"
 LATEST_PATH = ROOT / "latest.json"
 DB_PATH = ROOT / "prices.db"
+REPORT_PATH = ROOT / os.environ.get("POE2_REPORT_FILE", "report.txt")
 LOG_PATH = ROOT / "tracker.log"
 ERRORS_PATH = ROOT / "errors.json"
 
@@ -123,9 +136,9 @@ log.addHandler(_stream_handler)
 
 # Endpoints
 TRADE_BASE = "https://www.pathofexile.com/api/trade2"
-SCOUT_BASE = "https://poe2scout.com/api"
+SCOUT_BASE = "https://api.poe2scout.com"
 # Realm path for PoE2 in poe2scout. If rate fetches return 404, verify the
-# realm value at https://poe2scout.com/api/Realms in a browser.
+# realm value at https://api.poe2scout.com/Realms in a browser.
 SCOUT_REALM_PATH = "poe2"
 # poe2scout currency-rate retry on HTTP 429. The budget is SHARED across all
 # currencies in one fetch_rates() pass, not per-currency, because poe2scout's
@@ -162,40 +175,43 @@ class TradeClient:
             self.session.cookies.set(
                 "POESESSID", poesessid, domain=".pathofexile.com"
             )
-        # Covers both search and fetch since GGG's `Ip` rule meters them
-        # against the same per-IP bucket. None = no request has been sent
-        # yet, so the first _pace() should not wait (we assume a clean
-        # bucket on startup and let the first response reveal the
-        # actual state).
-        self._last_request_at: float | None = None
-        # Start with the conservative interval; switch to the looser one
-        # if the first response with a 300s tier shows a 60-limit.
-        self.search_interval = INTERVAL_FOR_TIGHT_BUCKET
+        # Per endpoint ("search" / "fetch"): time of the last request and the
+        # current pacing interval. No entry = nothing sent yet, so the first
+        # request goes straight out and its response reveals the limits.
+        self._last_request_at: dict[str, float] = {}
+        self.interval: dict[str, float] = {}
+        # Keyed by ("<endpoint>:<rule>", window) -> (used, limit).
         self.last_state: dict[tuple[str, int], tuple[int, int]] = {}
         self.peak_state: dict[tuple[str, int], tuple[int, int]] = {}
 
-    def _pace(self) -> None:
-        """Sleep until self.search_interval has elapsed since the
-        previous request. The very first call no-ops because we assume
-        a clean bucket -- there's nothing to pace against until we've
-        actually sent something."""
-        if self._last_request_at is not None:
-            elapsed = time.time() - self._last_request_at
-            wait = self.search_interval - elapsed
-            if wait > 0:
-                time.sleep(wait)
-        self._last_request_at = time.time()
+    def _pace(self, kind: str) -> None:
+        """Wait out this endpoint's interval since its previous request, plus
+        any extra needed for a tier that is already above target to drain."""
+        wait = 0.0
+        last = self._last_request_at.get(kind)
+        if last is not None:
+            wait = self.interval.get(kind, DEFAULT_INTERVAL) - (time.time() - last)
+        for (key, window), (used, limit) in self.last_state.items():
+            if key.startswith(kind + ":") and limit > 0:
+                # +1: the request we're about to send must also fit under target
+                over = used + 1 - limit * RATE_LIMIT_TARGET
+                if over > 0:
+                    wait = max(wait, window * over / limit)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_request_at[kind] = time.time()
 
-    def _set_interval_from_headers(self) -> None:
-        """Choose between the two pacing values based on whatever 300s
-        tier we've seen so far. Any 300s tier with the looser limit
-        (60) opts us into the faster pace; otherwise we stay
-        conservative."""
-        for (_rule, window), (_used, limit) in self.last_state.items():
-            if window == 300 and limit >= LOOSE_BUCKET_LIMIT:
-                self.search_interval = INTERVAL_FOR_LOOSE_BUCKET
-                return
-        self.search_interval = INTERVAL_FOR_TIGHT_BUCKET
+    def _set_interval(self, kind: str, tiers: list[tuple[int, int]]) -> None:
+        """tiers = [(hits, window), ...] from one response's limit headers."""
+        short = [(h, w) for h, w in tiers if h > 0 and w <= SMOOTH_PACING_MAX_WINDOW]
+        if not short:
+            return
+        new = max(window / (hits * RATE_LIMIT_TARGET) for hits, window in short)
+        if abs(new - self.interval.get(kind, -1)) > 1e-6:
+            pretty = ", ".join(f"{h}/{w}s" for h, w in tiers)
+            print(f"  [{kind} limits {pretty} -> one request every {new:.2f}s, "
+                  f"no tier above {RATE_LIMIT_TARGET:.0%}]")
+        self.interval[kind] = new
 
     def _check_rate_warnings(self, response: requests.Response, label: str) -> None:
         """Parse X-Rate-Limit-* headers; update last/peak state, lock in
@@ -205,6 +221,7 @@ class TradeClient:
         operate near the limit on purpose, so steady-state warnings
         would be noise."""
         rules = response.headers.get("X-Rate-Limit-Rules", "")
+        tiers: list[tuple[int, int]] = []
         for rule in [r.strip() for r in rules.split(",") if r.strip()]:
             # The -State header has used:window:ban_left per tier;
             # the bare rule header has hits:window:ban_period per tier
@@ -219,6 +236,7 @@ class TradeClient:
                     try:
                         hits, window, _ = (int(p) for p in parts)
                         window_limits[window] = hits
+                        tiers.append((hits, window))
                     except ValueError:
                         continue
 
@@ -232,22 +250,20 @@ class TradeClient:
                     continue
 
                 limit = window_limits.get(window, 0)
+                key = (f"{label}:{rule}", window)
                 if limit > 0:
-                    self.last_state[(rule, window)] = (used, limit)
-                    prev_used, _ = self.peak_state.get((rule, window), (0, limit))
+                    self.last_state[key] = (used, limit)
+                    prev_used, _ = self.peak_state.get(key, (0, limit))
                     if used > prev_used:
-                        self.peak_state[(rule, window)] = (used, limit)
+                        self.peak_state[key] = (used, limit)
 
                 if ban_left > 0:
                     raise RateLimitBanned(ban_left, rule, window)
 
-        # Re-evaluate which interval applies given the latest headers.
-        # In practice this only matters on the first response of a run
-        # (locks in tight vs loose), but it's cheap to do every time.
-        self._set_interval_from_headers()
+        self._set_interval(label, tiers)
 
     def search(self, base: str, min_ilvl: int, currency: str) -> dict | None:
-        self._pace()
+        self._pace("search")
         url = f"{TRADE_BASE}/search/poe2/{quote(self.league)}"
         body = {
             "query": {
@@ -295,6 +311,7 @@ class TradeClient:
         if not hashes:
             return []
         url = f"{TRADE_BASE}/fetch/{','.join(hashes[:10])}"
+        self._pace("fetch")
         try:
             r = self.session.get(url, params={"query": query_id}, timeout=30)
         except requests.RequestException as e:
@@ -630,7 +647,8 @@ def main() -> int:
     with open(ITEMS_PATH) as f:
         items = json.load(f)
 
-    print(f"Tracking {len(items)} items in league '{LEAGUE}'\n")
+    print(f"Tracking {len(items)} items in league '{LEAGUE}'"
+          f"{' (skipping exalted listings)' if SKIP_EXALTED else ''}\n")
 
     print("Fetching currency rates from poe2scout...")
     converter = CurrencyConverter(LEAGUE)
@@ -706,7 +724,8 @@ def main() -> int:
             fanout_reason: str | None = None
             divine_rate = converter.rates_to_exalt.get("divine")
             if (
-                item["min_ilvl"] == 82
+                FANOUT_ENABLED
+                and item["min_ilvl"] == 82
                 and not result["errored"]
                 and item["base"] not in configured_lower
             ):
@@ -804,6 +823,14 @@ def main() -> int:
     )
     print(f"✓ Wrote {len(good)} rows to {DB_PATH.name}")
     print(f"✓ Wrote {LATEST_PATH.name}")
+    # Tiered price report + moves since the previous run (price_report.py).
+    # A report failure must not fail the run: the data is already saved.
+    try:
+        from price_report import write_report
+        write_report(DB_PATH, LEAGUE, REPORT_PATH)
+        print(f"✓ Wrote {REPORT_PATH.name}")
+    except Exception as e:
+        log.warning(f"report not written: {e!r}")
     if errored:
         print(f"⚠ {len(errored)} base(s) errored — see {ERRORS_PATH.name}")
     else:

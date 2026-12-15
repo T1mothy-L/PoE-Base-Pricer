@@ -18,3 +18,6 @@ update_filter.py
 filter_config.json
 *.filter
 *.filter.bak
+
+# Tiered price report, rebuilt every run (python price_report.py)
+report.txt
