@@ -127,6 +127,34 @@ CURRENCIES = ["exalted", "chaos", "annul", "divine"]
 SKIP_EXALTED = os.environ.get("POE2_SKIP_EXALTED", "1") == "1"
 if SKIP_EXALTED:
     CURRENCIES = [c for c in CURRENCIES if c != "exalted"]
+# ...except for bases worth at least this many divines on the previous run in
+# this league, which still get the exalted query so they aren't overpriced by
+# missing exalt listings. Costs one extra search per such base.
+EXALT_RECHECK_MIN_DIV = float(os.environ.get("POE2_EXALT_MIN_DIV", "0.5"))
+_exalt_keys: set = set()  # (base, min_ilvl) that get exalts this run
+
+
+def load_exalt_keys(db_path: Path, league: str) -> set:
+    """(base, min_ilvl) priced >= EXALT_RECHECK_MIN_DIV on the latest run of
+    this league in prices.db. Empty if there's no earlier run."""
+    if not SKIP_EXALTED or not db_path.exists():
+        return set()
+    con = sqlite3.connect(db_path)
+    try:
+        row = con.execute(
+            "SELECT run_id, rate_divine_to_exalt FROM runs WHERE league=? "
+            "ORDER BY run_id DESC LIMIT 1", (league,)).fetchone()
+        if not row or not row[1]:
+            return set()
+        run_id, rate = row
+        return {
+            (b, il) for b, il, ex in con.execute(
+                "SELECT base, min_ilvl, median_exalts FROM item_prices WHERE run_id=?",
+                (run_id,))
+            if ex is not None and ex / rate >= EXALT_RECHECK_MIN_DIV
+        }
+    finally:
+        con.close()
 TOP_N_PER_CURRENCY = 10        # cheapest hashes pulled per currency
 TOP_N_COMBINED = 10            # cheapest after conversion (used by auto-skip)
 # Price selection: take the 2nd-cheapest converted listing to dodge a single
@@ -487,7 +515,10 @@ def process_item(client: TradeClient, converter: CurrencyConverter,
     errored = False  # True if any HTTP/network call failed for this item
     auto_skipped: list[str] = []  # currencies short-circuited by price floor
 
-    for currency in CURRENCIES:
+    currencies = CURRENCIES
+    if SKIP_EXALTED and (base, min_ilvl) in _exalt_keys:
+        currencies = ["exalted"] + CURRENCIES
+    for currency in currencies:
         # Auto-skip: if we already have enough cheap listings to fill our
         # top-N, and the cheapest possible listing in this currency (one
         # whole unit, since trades are quoted in whole units of the chosen
@@ -753,6 +784,13 @@ def main() -> int:
             rate_bits.append(f"1 {cur} = n/a")
     rate_bits.append(f"1 chaos = {r_['chaos']:.4g} ex" if r_.get("chaos") is not None else "1 chaos = n/a")
     notify(f"📊 PoE2 {LEAGUE} rates — " + ", ".join(rate_bits))
+
+    global _exalt_keys
+    _exalt_keys = load_exalt_keys(DB_PATH, LEAGUE)
+    if _exalt_keys:
+        names = ", ".join(sorted(f"{b} i{il}" for b, il in _exalt_keys))
+        print(f"Querying exalts too for {len(_exalt_keys)} base(s) at "
+              f">= {EXALT_RECHECK_MIN_DIV}d last run: {names}\n")
 
     client = TradeClient(LEAGUE, POESESSID, USER_AGENT)
     # Bases already explicitly configured at FANOUT_LOWER_ILVL — used to
