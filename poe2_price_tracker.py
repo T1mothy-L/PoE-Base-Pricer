@@ -48,6 +48,62 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
+# Verbose run log (gitignored): everything printed to stdout/stderr plus
+# per-request detail and long waits, flushed line by line and overwritten each
+# run, so a run in progress can be watched from another machine.
+# POE2_RUN_LOG="" disables it.
+RUN_LOG_NAME = os.environ.get("POE2_RUN_LOG", "run.log")
+_run_log = None
+
+
+class _Tee:
+    def __init__(self, stream, sink):
+        self.stream, self.sink = stream, sink
+
+    def write(self, data):
+        try:
+            self.stream.write(data)
+        except Exception:
+            pass
+        try:
+            self.sink.write(data)
+            self.sink.flush()
+        except Exception:
+            pass
+        return len(data)
+
+    def flush(self):
+        for f in (self.stream, self.sink):
+            try:
+                f.flush()
+            except Exception:
+                pass
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
+def _open_run_log() -> None:
+    global _run_log
+    if not RUN_LOG_NAME or _run_log is not None:
+        return
+    _run_log = open(Path(__file__).parent / RUN_LOG_NAME, "w", encoding="utf-8", buffering=1)
+    sys.stdout = _Tee(sys.stdout, _run_log)
+    sys.stderr = _Tee(sys.stderr, _run_log)
+    # The logger's console handler captured the original stderr at import time.
+    _stream_handler.setStream(sys.stderr)
+
+
+def vlog(msg: str) -> None:
+    """Verbose line: run.log only, not the console."""
+    if _run_log is not None:
+        try:
+            _run_log.write(f"{datetime.now():%H:%M:%S}  . {msg}\n")
+            _run_log.flush()
+        except Exception:
+            pass
+
+
 LEAGUE = os.environ.get("POE2_LEAGUE", "Standard")
 POESESSID = os.environ.get("POESESSID")
 CONTACT = os.environ.get("POE2_CONTACT", "anonymous@example.com")
@@ -205,6 +261,8 @@ class TradeClient:
         if last is not None and JITTER_SECONDS > 0:
             wait = max(wait, 0.0) + random.uniform(0, JITTER_SECONDS)
         if wait > 0:
+            if wait > 20:
+                vlog(f"{kind}: waiting {wait:.0f}s for rate-limit headroom")
             time.sleep(wait)
         self._last_request_at[kind] = time.time()
 
@@ -293,10 +351,14 @@ class TradeClient:
             "sort": {"price": "asc"},
         }
         try:
+            vlog(f"search {base} i{min_ilvl} {currency}: sending")
             r = self.session.post(url, data=json.dumps(body), timeout=30)
         except requests.RequestException as e:
             log.warning(f"  search network error [{base}/{currency}]: {e}")
             return None
+        vlog(f"search {base} i{min_ilvl} {currency} -> HTTP {r.status_code}, "
+             f"{(r.json().get('total') if r.status_code == 200 else r.text[:80])!r}, "
+             f"Ip {r.headers.get('X-Rate-Limit-Ip-State', '?')}")
         self._check_rate_warnings(r, "search")
         if r.status_code in (401, 403):
             raise TradeAuthError(
@@ -324,6 +386,8 @@ class TradeClient:
         except requests.RequestException as e:
             log.warning(f"  fetch network error: {e}")
             return None
+        vlog(f"fetch {len(hashes[:10])} -> HTTP {r.status_code}, "
+             f"Ip {r.headers.get('X-Rate-Limit-Ip-State', '?')}")
         self._check_rate_warnings(r, "fetch")
         if r.status_code in (401, 403):
             raise TradeAuthError(
@@ -380,6 +444,7 @@ class CurrencyConverter:
                         f"  rate fetch HTTP 429 [{currency}]; waiting "
                         f"{SCOUT_RETRY_WAIT}s ({retries_left} retries left)"
                     )
+                    vlog(f"poe2scout 429, sleeping {SCOUT_RETRY_WAIT}s")
                     time.sleep(SCOUT_RETRY_WAIT)
                     continue  # re-request the same currency
                 if r.status_code != 200:
@@ -496,6 +561,7 @@ def run_item(client: TradeClient, converter: CurrencyConverter,
         )
         log.warning(f"🚫 {msg}")
         notify(f"⏸ PoE2 tracker paused: {msg}")
+        vlog(f"banned, sleeping {ban.seconds + 5}s")
         time.sleep(ban.seconds + 5)
         # Retry the same item once the lockout clears. A second ban during
         # retry propagates so the run aborts cleanly.
@@ -640,6 +706,9 @@ def build_success_message(results: list, league: str) -> str:
 # ============================================================
 
 def main() -> int:
+    _open_run_log()
+    print(f"run started {datetime.now():%Y-%m-%d %H:%M:%S}, pid {os.getpid()}, "
+          f"python {sys.version.split()[0]}, items {ITEMS_PATH.name}")
     if not POESESSID:
         log.error("ERROR: POESESSID env var not set.")
         log.error("Set it via: export POESESSID=<your_session_id>")

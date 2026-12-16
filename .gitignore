@@ -19,3 +19,5 @@ filter_config.json
 *.filter
 *.filter.bak
 
+# Verbose per-run log for remote monitoring (overwritten every run)
+run.log
