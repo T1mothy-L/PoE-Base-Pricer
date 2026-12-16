@@ -28,8 +28,8 @@ if ($exitCode -ne 0) {
 
 # Stage only the data files. Avoid `git add .` so any accidental local
 # edits don't sneak into a 'prices:' commit.
-git add prices.db latest.json
-$changes = git status --porcelain prices.db latest.json
+git add prices.db latest.json report.txt
+$changes = git status --porcelain prices.db latest.json report.txt
 if (-not $changes) {
     Log "No data changes to commit."
     exit 0

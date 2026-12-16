@@ -38,7 +38,7 @@ Other optional settings (in `.env` or the environment):
 - `POE2_ITEMS_FILE`: alternative items file (default `items.json`).
 - `POE2_FANOUT=0`: disable the ilvl 82 -> 81 fan-out.
 
-Each run also writes `report.txt` (gitignored): bases bucketed S (>= 1d), A (>= 0.5d), B (>= 0.2d), C (the rest), plus every bucket change since the previous run. Rebuild it any time with `python price_report.py`. `python analyze_bases.py` lists bases that were expensive for stretches of a league.
+Each run also writes `report.txt` (committed with the data): bases bucketed S (>= 1d), A (>= 0.5d), B (>= 0.2d), C (the rest), plus every bucket change since the previous run. Rebuild it any time with `python price_report.py`. `python analyze_bases.py` lists bases that were expensive for stretches of a league.
 
 Edit `items.json` to add bases. Same `base` can appear twice with different `min_ilvl`:
 
@@ -142,7 +142,7 @@ Then add `~/.ssh/poe2_tracker.pub` to the GitHub repo under **Settings → Deplo
 `run_tracker.ps1` is what Task Scheduler invokes. It:
 
 - runs `python poe2_price_tracker.py` in the repo dir,
-- on exit 0, stages `prices.db` + `latest.json`, commits them as `prices: <ISO timestamp>`, and pushes to the configured remote (over SSH, per above),
+- on exit 0, stages `prices.db` + `latest.json` + `report.txt`, commits them as `prices: <ISO timestamp>`, and pushes to the configured remote (over SSH, per above),
 - on non-zero exit, does nothing — the Python script has already sent a Telegram ping with the failure reason.
 
 ### Why not a Claude Routine
