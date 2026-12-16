@@ -33,7 +33,6 @@ export POE2_CONTACT="you@example.com"  # optional
 Other optional settings (in `.env` or the environment):
 
 - `POE2_SKIP_EXALTED`: skip exalt-priced listings and start at chaos. On by default; set `0` to query exalts too.
-- `POE2_EXALT_MIN_DIV=0.5`: with exalts skipped, bases that were worth at least this many divines on the previous run still get the exalted query, so the expensive ones aren't overpriced by missing exalt listings.
 - `POE2_RATE_TARGET=0.8`: share of each rate-limit tier the tracker may use. Pacing is read from GGG's `X-Rate-Limit-*` headers on every response, so it adapts if GGG changes the limits. Short tiers (up to 300s) are paced evenly; longer tiers (e.g. 600 searches per 6h) only make it wait once usage reaches the target.
 - `POE2_JITTER=2`: random 0 to N seconds added to every wait between requests, so they don't land on a fixed beat (default 2, `0` turns it off). It only adds time, so it never pushes a tier over the target.
 - `POE2_RUN_LOG=run.log`: verbose log of the current run (gitignored, overwritten each run): console output, every search/fetch with its status and rate-limit state, long waits, and the wrapper's git steps. Useful for checking a run from another machine. Empty disables it.
