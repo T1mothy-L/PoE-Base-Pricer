@@ -685,8 +685,14 @@ def notify(message: str) -> None:
         log.warning(f"  notify: send failed: {e}")
 
 
-def build_success_message(results: list, league: str) -> str:
-    """Compact one-mobile-notification summary. Lists up to 5 priciest bases."""
+def build_success_message(results: list, league: str, rates: dict | None = None) -> str:
+    """Compact one-mobile-notification summary. Lists up to 5 priciest bases,
+    priced in chaos (falls back to exalts if the chaos rate is missing)."""
+    chaos = (rates or {}).get("chaos")
+
+    def price(ex: float) -> str:
+        return f"{ex / chaos:.1f}c" if chaos else f"{ex:.1f}ex"
+
     priced = [r for r in results if r["median_exalts"] is not None]
     no_data = len(results) - len(priced)
     head = f"✓ PoE2 {league}: {len(priced)} priced"
@@ -695,7 +701,7 @@ def build_success_message(results: list, league: str) -> str:
     if not priced:
         return head
     top = sorted(priced, key=lambda r: r["median_exalts"], reverse=True)[:5]
-    items = ", ".join(f"{r['base']} {r['median_exalts']:.1f}ex" for r in top)
+    items = ", ".join(f"{r['base']} {price(r['median_exalts'])}" for r in top)
     if len(priced) > 5:
         items += f", +{len(priced) - 5} more"
     return f"{head} — {items}"
@@ -738,11 +744,14 @@ def main() -> int:
     print()
 
     # Telegram heads-up with the freshly-fetched exchange rates.
-    rate_bits = [
-        f"1 {cur} = {converter.rates_to_exalt[cur]:.4g} ex"
-        if converter.rates_to_exalt.get(cur) is not None else f"1 {cur} = n/a"
-        for cur in ("chaos", "divine", "annul")
-    ]
+    r_ = converter.rates_to_exalt
+    rate_bits = []
+    for cur in ("divine", "annul"):
+        if r_.get(cur) is not None and r_.get("chaos"):
+            rate_bits.append(f"1 {cur} = {r_[cur] / r_['chaos']:.4g}c")
+        else:
+            rate_bits.append(f"1 {cur} = n/a")
+    rate_bits.append(f"1 chaos = {r_['chaos']:.4g} ex" if r_.get("chaos") is not None else "1 chaos = n/a")
     notify(f"📊 PoE2 {LEAGUE} rates — " + ", ".join(rate_bits))
 
     client = TradeClient(LEAGUE, POESESSID, USER_AGENT)
@@ -910,7 +919,7 @@ def main() -> int:
     if errored:
         print(f"⚠ {len(errored)} base(s) errored — see {ERRORS_PATH.name}")
     else:
-        notify(build_success_message(good, LEAGUE))
+        notify(build_success_message(good, LEAGUE, converter.rates_to_exalt))
     if client.peak_state:
         peaks = ", ".join(
             f"{r} {w}s={u}/{l} ({u/l:.0%})"
