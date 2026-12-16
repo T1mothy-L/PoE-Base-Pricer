@@ -140,7 +140,7 @@ SECOND_LOWEST_MIN_LISTINGS = 40
 # meaningfully more often), so we want filter-rule data for both. Fan-out
 # is skipped if the user already has (base, 80) in items.json — their
 # explicit config wins.
-FANOUT_82_TO_80_DIVINE_THRESHOLD = 0.3
+FANOUT_82_TO_80_DIVINE_THRESHOLD = 0.9
 FANOUT_LOWER_ILVL = 81
 
 # Per-request pacing. Search and fetch are metered by separate GGG policies,
