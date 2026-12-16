@@ -22,6 +22,7 @@ import logging
 import os
 import sqlite3
 import sys
+import random
 import time
 from datetime import datetime, timezone
 from logging.handlers import RotatingFileHandler
@@ -98,6 +99,10 @@ FANOUT_LOWER_ILVL = 81
 # runs back to back), we wait for it to drain back down before sending more.
 RATE_LIMIT_TARGET = float(os.environ.get("POE2_RATE_TARGET", "0.8"))
 SMOOTH_PACING_MAX_WINDOW = 300
+# Random 0..POE2_JITTER seconds added on top of every computed wait, so requests
+# don't land on a perfectly regular beat. It only ever adds time, so it can
+# never push a tier above RATE_LIMIT_TARGET. Set POE2_JITTER=0 to disable.
+JITTER_SECONDS = float(os.environ.get("POE2_JITTER", "2"))
 DEFAULT_INTERVAL = 10.5  # used until the first response reveals the limits
 
 # After the full items.json pass, any item that hit an HTTP/network error gets
@@ -197,6 +202,8 @@ class TradeClient:
                 over = used + 1 - limit * RATE_LIMIT_TARGET
                 if over > 0:
                     wait = max(wait, window * over / limit)
+        if last is not None and JITTER_SECONDS > 0:
+            wait = max(wait, 0.0) + random.uniform(0, JITTER_SECONDS)
         if wait > 0:
             time.sleep(wait)
         self._last_request_at[kind] = time.time()

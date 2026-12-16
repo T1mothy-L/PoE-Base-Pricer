@@ -34,6 +34,7 @@ Other optional settings (in `.env` or the environment):
 
 - `POE2_SKIP_EXALTED=1`: skip exalt-priced listings and start at chaos.
 - `POE2_RATE_TARGET=0.8`: share of each rate-limit tier the tracker may use. Pacing is read from GGG's `X-Rate-Limit-*` headers on every response, so it adapts if GGG changes the limits. Short tiers (up to 300s) are paced evenly; longer tiers (e.g. 600 searches per 6h) only make it wait once usage reaches the target.
+- `POE2_JITTER=2`: random 0 to N seconds added to every wait between requests, so they don't land on a fixed beat (default 2, `0` turns it off). It only adds time, so it never pushes a tier over the target.
 - `POE2_ITEMS_FILE`: alternative items file (default `items.json`).
 - `POE2_FANOUT=0`: disable the ilvl 82 -> 81 fan-out.
 
