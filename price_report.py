@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 
 # (bucket, lower bound in divines), highest first. Anything below the last
 # bound falls into the final bucket. A base with no listings is in bucket "-".
-TIERS = [("S", 0.9), ("A", 0.5), ("B", 0.2), ("C", 0.0)]
+TIERS = [("S", 0.9), ("A", 0.5), ("B", 0.1), ("C", 0.0)]
 NO_LISTINGS = "-"
 
 
