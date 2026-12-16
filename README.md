@@ -39,7 +39,7 @@ Other optional settings (in `.env` or the environment):
 - `POE2_ITEMS_FILE`: alternative items file (default `items.json`).
 - `POE2_FANOUT=0`: disable the ilvl 82 -> 81 fan-out.
 
-Each run also writes `report.txt` (committed with the data): bases bucketed S (>= 1d), A (>= 0.5d), B (>= 0.2d), C (the rest), plus every bucket change since the previous run. Rebuild it any time with `python price_report.py`. `python analyze_bases.py` lists bases that were expensive for stretches of a league.
+Each run also writes `report.txt` (committed with the data): bases bucketed S (>= 0.9d), A (>= 0.5d), B (>= 0.2d), C (the rest), plus every bucket change since the previous run. Rebuild it any time with `python price_report.py`. `python analyze_bases.py` lists bases that were expensive for stretches of a league.
 
 Edit `items.json` to add bases. Same `base` can appear twice with different `min_ilvl`:
 
