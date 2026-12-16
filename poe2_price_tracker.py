@@ -64,11 +64,11 @@ USER_AGENT = (
 # skip the query. The previous manual `exclude` field is gone — auto-skip
 # subsumes every case it covered.
 CURRENCIES = ["exalted", "chaos", "annul", "divine"]
-# POE2_SKIP_EXALTED=1 drops the exalted query and starts at chaos, so listings
+# POE2_SKIP_EXALTED=1 (the default; set 0 to turn off) drops the exalted query and starts at chaos, so listings
 # priced in exalts are never seen. Saves a search per base when anything under
 # 1 chaos is junk anyway, but a base mostly listed in exalts above 1c will read
 # higher than it really is, and num_listings won't count exalt listings.
-SKIP_EXALTED = os.environ.get("POE2_SKIP_EXALTED", "0") == "1"
+SKIP_EXALTED = os.environ.get("POE2_SKIP_EXALTED", "1") == "1"
 if SKIP_EXALTED:
     CURRENCIES = [c for c in CURRENCIES if c != "exalted"]
 TOP_N_PER_CURRENCY = 10        # cheapest hashes pulled per currency
