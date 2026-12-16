@@ -16,9 +16,9 @@ $ErrorActionPreference = 'Stop'
 
 # ---- knobs ----------------------------------------------------------------
 $taskName        = 'PoE2 Price Tracker'
-$intervalHours   = 1.5             # how often to run
+$intervalHours   = 3               # how often to run (85+ bases take ~1h at 80% of GGG's limits)
 $firstRunAt      = '01:00'        # daily anchor; runs at this time + every N hours after
-$timeoutHours    = 1.4           # hard kill if a run takes longer (80 items ≈ 35 min)
+$timeoutHours    = 2             # hard kill if a run takes longer (~93 items ≈ 65-80 min)
 # ---------------------------------------------------------------------------
 
 $scriptDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
