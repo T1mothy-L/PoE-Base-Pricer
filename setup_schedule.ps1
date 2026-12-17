@@ -16,9 +16,9 @@ $ErrorActionPreference = 'Stop'
 
 # ---- knobs ----------------------------------------------------------------
 $taskName        = 'PoE2 Price Tracker'
-$intervalHours   = 4               # how often to run (~160 searches/run; 80% of the 600/6h cap allows ~3 runs per 6h)
-$firstRunAt      = '00:00'        # daily anchor; with 4h this runs at 00:00, 04:00, 08:00, 12:00, 16:00, 20:00
-$timeoutHours    = 2             # hard kill if a run takes longer (~93 items ≈ 35-45 min)
+$intervalHours   = 6               # how often to run (~320 searches/run with exalts; 80% of the 600/6h cap is 480, so one run per 6h)
+$firstRunAt      = '00:00'        # daily anchor; with 6h this runs at 00:00, 06:00, 12:00, 18:00
+$timeoutHours    = 2             # hard kill if a run takes longer (~111 items ≈ 70-75 min)
 # ---------------------------------------------------------------------------
 
 $scriptDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
