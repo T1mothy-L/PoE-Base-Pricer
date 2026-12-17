@@ -120,11 +120,11 @@ USER_AGENT = (
 # skip the query. The previous manual `exclude` field is gone — auto-skip
 # subsumes every case it covered.
 CURRENCIES = ["exalted", "chaos", "annul", "divine"]
-# POE2_SKIP_EXALTED=1 (off by default) drops the exalted query and starts at chaos, so listings
+# POE2_SKIP_EXALTED=1 (the default; set 0 to turn off) drops the exalted query and starts at chaos, so listings
 # priced in exalts are never seen. Saves a search per base when anything under
 # 1 chaos is junk anyway, but a base mostly listed in exalts above 1c will read
 # higher than it really is, and num_listings won't count exalt listings.
-SKIP_EXALTED = os.environ.get("POE2_SKIP_EXALTED", "0") == "1"
+SKIP_EXALTED = os.environ.get("POE2_SKIP_EXALTED", "1") == "1"
 if SKIP_EXALTED:
     CURRENCIES = [c for c in CURRENCIES if c != "exalted"]
 TOP_N_PER_CURRENCY = 10        # cheapest hashes pulled per currency
@@ -153,7 +153,7 @@ FANOUT_LOWER_ILVL = 81
 # of them -- but no tier is ever allowed above RATE_LIMIT_TARGET: if any tier's
 # used count reaches target (e.g. you were using the trade site, or several
 # runs back to back), we wait for it to drain back down before sending more.
-RATE_LIMIT_TARGET = float(os.environ.get("POE2_RATE_TARGET", "0.8"))
+RATE_LIMIT_TARGET = float(os.environ.get("POE2_RATE_TARGET", "0.9"))
 SMOOTH_PACING_MAX_WINDOW = 300
 # Random 0..POE2_JITTER seconds added on top of every computed wait, so requests
 # don't land on a perfectly regular beat. It only ever adds time, so it can
