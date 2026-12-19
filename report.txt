@@ -1,138 +1,136 @@
-Conquerors of Wraeclast, run at 2026-12-19 16:32, 1 div = 279.5 ex
-Compared with the run at 2026-12-19 12:32
+Conquerors of Wraeclast, run at 2026-12-19 20:30, 1 div = 295.7 ex
+Compared with the run at 2026-12-19 16:32
 Buckets move up at +10% past a cutoff, and down after 2 runs more than 15% under it
 
-S  >= 0.9d  (7)
-  Greatsword (i82)               1.58d    442.2 ex    160 listings
-  Gold Ring (i82)                1.00d    280.0 ex     49 listings
-  Sekhema Sandals (i82)          1.00d    279.5 ex    190 listings
-  Tasalian Greaves (i82)         0.89d    250.6 ex    155 listings  (holding)
-  Sandsworn Sandals (i82)        0.52d    147.4 ex     33 listings  (holding)
-  Thawing Charm (i82)            0.52d    147.4 ex      4 listings  (holding)
-  Stone Charm (i82)              0.26d     73.7 ex      2 listings  (holding)
+S  >= 0.9d  (4)
+  Greatsword (i82)               1.38d    410.3 ex    141 listings
+  Gold Ring (i82)                0.97d    288.7 ex     29 listings
+  Tasalian Greaves (i82)         0.66d    197.5 ex     95 listings  (holding)
+  Sekhema Sandals (i82)          0.61d    182.3 ex    148 listings  (holding)
 
-A  >= 0.5d  (5)
-  Gold Amulet (i82)              0.79d    221.1 ex     18 listings
-  Golden Charm (i82)             0.73d    206.3 ex      4 listings
-  Luxurious Slippers (i82)       0.52d    147.4 ex     30 listings
-  Warmonger Bow (i82)            0.52d    147.4 ex    189 listings
-  Vaal Greaves (i82)             0.47d    132.6 ex     36 listings  (holding)
+A  >= 0.5d  (8)
+  Gold Amulet (i82)              0.71d    212.7 ex     33 listings
+  Stone Charm (i82)              0.66d    197.5 ex      3 listings
+  Warmonger Bow (i82)            0.56d    167.1 ex    170 listings
+  Golden Charm (i82)             0.51d    151.9 ex      4 listings
+  Sandsworn Sandals (i82)        0.51d    151.9 ex     54 listings
+  Thawing Charm (i82)            0.51d    151.9 ex      5 listings
+  Vaal Greaves (i82)             0.30d     91.2 ex     72 listings  (holding)
+  Luxurious Slippers (i82)       0.25d     76.0 ex     73 listings  (holding)
 
-B  >= 0.1d  (49)
-  Greatsword (i81)               0.42d    117.9 ex    223 listings
-  Heavy Belt (i82)               0.42d    117.9 ex     29 listings
-  Ancestral Tiara (i82)          0.36d    103.2 ex    122 listings
-  Ultimate Life Flask (i83)      0.36d    103.2 ex     31 listings
-  Warbow (i82)                   0.31d     88.4 ex     48 listings
-  Abyssal Cuirass (i82)          0.26d     73.7 ex     54 listings
-  Amethyst Ring (i82)            0.26d     73.7 ex     28 listings
-  Solar Amulet (i82)             0.26d     73.7 ex     32 listings
-  Storm Dagger (i82)             0.26d     73.7 ex    152 listings
-  Assassin Garb (i82)            0.21d     59.0 ex     81 listings
-  Daggerfoot Shoes (i82)         0.21d     59.0 ex     72 listings
-  Flanged Mace (i82)             0.21d     59.0 ex     59 listings
-  Lumen Mace (i82)               0.21d     59.0 ex     12 listings
-  Midnight Dirk (i82)            0.21d     59.0 ex     97 listings
-  Plate Piercer (i82)            0.21d     59.0 ex    122 listings
-  Prismatic Ring (i82)           0.21d     59.0 ex     62 listings
-  Sapphire Ring (i82)            0.21d     59.0 ex     65 listings
-  Slipstrike Vest (i82)          0.21d     59.0 ex     74 listings
-  Spectral Kris (i82)            0.21d     59.0 ex    270 listings
-  Topaz Ring (i82)               0.21d     59.0 ex     67 listings
-  Vile Robe (i82)                0.21d     59.0 ex     91 listings
-  Visceral Quiver (i82)          0.21d     59.0 ex     14 listings
-  Warlord Cuirass (i82)          0.21d     59.0 ex    144 listings
-  Crescent Dagger (i82)          0.15d     44.2 ex    128 listings
-  Dousing Charm (i81)            0.15d     44.2 ex     11 listings
-  Honed Dagger (i82)             0.15d     44.2 ex    125 listings
-  Khanda (i82)                   0.15d     44.2 ex    267 listings
-  Ornate Knife (i82)             0.15d     44.2 ex    119 listings
-  Ritual Dagger (i82)            0.15d     44.2 ex    244 listings
-  Ruby Ring (i82)                0.15d     44.2 ex     62 listings
-  Ultimate Mana Flask (i83)      0.15d     44.2 ex     85 listings
-  Utility Belt (i82)             0.15d     44.2 ex     35 listings
-  Gold Amulet (i81)              0.10d     29.5 ex    167 listings
-  Gold Ring (i81)                0.10d     29.5 ex    302 listings
-  Holy Longsword (i82)           0.10d     29.5 ex    141 listings
-  Imperial Greathelm (i82)       0.10d     29.5 ex    112 listings
-  Infernal Crossbow (i82)        0.10d     29.5 ex     60 listings
-  Lethal Trap (i82)              0.10d     29.5 ex    118 listings
-  Massive Mitts (i82)            0.10d     29.5 ex     91 listings
-  Obliterator Bow (i82)          0.10d     29.5 ex     79 listings
-  Ornate Longsword (i82)         0.10d     29.5 ex    100 listings
-  Primed Quiver (i82)            0.10d     29.5 ex     30 listings
-  Sekhema Sandals (i81)          0.10d     29.5 ex    223 listings
-  Blacksteel Gauntlets (i82)     0.05d     14.7 ex     88 listings  (holding)
-  Guardian Bow (i82)             0.05d     14.7 ex    105 listings  (holding)
-  Quickslip Shoes (i82)          0.05d     14.7 ex     85 listings  (holding)
-  Secured Wraps (i82)            0.05d     14.7 ex     75 listings  (holding)
-  Sirenscale Gloves (i82)        0.05d     14.7 ex    137 listings  (holding)
-  Toxic Quiver (i82)             0.05d     14.7 ex     19 listings  (holding)
+B  >= 0.1d  (44)
+  Vile Robe (i82)                0.35d    106.4 ex     97 listings
+  Solar Amulet (i82)             0.30d     91.2 ex     41 listings
+  Utility Belt (i82)             0.30d     91.2 ex     25 listings
+  Ancestral Tiara (i82)          0.25d     76.0 ex    166 listings
+  Lumen Mace (i82)               0.25d     76.0 ex     16 listings
+  Storm Dagger (i82)             0.25d     76.0 ex    139 listings
+  Flanged Mace (i82)             0.20d     60.8 ex     61 listings
+  Greatsword (i81)               0.20d     60.8 ex    420 listings
+  Prismatic Ring (i82)           0.20d     60.8 ex     26 listings
+  Topaz Ring (i82)               0.20d     60.8 ex     52 listings
+  Warbow (i82)                   0.20d     60.8 ex     57 listings
+  Warlord Cuirass (i82)          0.20d     60.8 ex    131 listings
+  Abyssal Cuirass (i82)          0.15d     45.6 ex     94 listings
+  Amethyst Ring (i82)            0.15d     45.6 ex     41 listings
+  Assassin Garb (i82)            0.15d     45.6 ex    109 listings
+  Daggerfoot Shoes (i82)         0.15d     45.6 ex    128 listings
+  Gold Amulet (i81)              0.15d     45.6 ex    165 listings
+  Heavy Belt (i82)               0.15d     45.6 ex     16 listings
+  Holy Longsword (i82)           0.15d     45.6 ex    113 listings
+  Honed Dagger (i82)             0.15d     45.6 ex    153 listings
+  Khanda (i82)                   0.15d     45.6 ex    282 listings
+  Midnight Dirk (i82)            0.15d     45.6 ex     84 listings
+  Obliterator Bow (i82)          0.15d     45.6 ex    117 listings
+  Plate Piercer (i82)            0.15d     45.6 ex    129 listings
+  Ruby Ring (i82)                0.15d     45.6 ex     47 listings
+  Sapphire Ring (i82)            0.15d     45.6 ex     54 listings
+  Dousing Charm (i81)            0.10d     30.4 ex     11 listings
+  Gold Ring (i81)                0.10d     30.4 ex    198 listings
+  Imperial Greathelm (i82)       0.10d     30.4 ex    127 listings
+  Ritual Dagger (i82)            0.10d     30.4 ex    276 listings
+  Sirenscale Gloves (i82)        0.10d     30.4 ex    123 listings
+  Slipstrike Vest (i82)          0.10d     30.4 ex    117 listings
+  Spectral Kris (i82)            0.10d     30.4 ex    286 listings
+  Toxic Quiver (i82)             0.10d     30.4 ex     14 listings
+  Ultimate Life Flask (i83)      0.10d     30.4 ex     25 listings
+  Ultimate Mana Flask (i83)      0.10d     30.4 ex     80 listings
+  Crescent Dagger (i82)          0.05d     15.2 ex    139 listings  (holding)
+  Infernal Crossbow (i82)        0.05d     15.2 ex     74 listings  (holding)
+  Lethal Trap (i82)              0.05d     15.2 ex    138 listings  (holding)
+  Massive Mitts (i82)            0.05d     15.2 ex     73 listings  (holding)
+  Ornate Knife (i82)             0.05d     15.2 ex    138 listings  (holding)
+  Ornate Longsword (i82)         0.05d     15.2 ex    112 listings  (holding)
+  Primed Quiver (i82)            0.05d     15.2 ex     49 listings  (holding)
+  Visceral Quiver (i82)          0.05d     15.2 ex     34 listings  (holding)
 
-C  < 0.1d  (53)
-  Amphora Trap (i82)             0.10d     29.5 ex     89 listings
-  Corsair Coat (i82)             0.10d     29.5 ex     85 listings
-  Lithe Blade (i82)              0.10d     29.5 ex    106 listings
-  Adherent Cuffs (i82)           0.05d     14.7 ex    116 listings
-  Ancestral Sword (i82)          0.05d     14.7 ex    434 listings
-  Arsonist's Trap (i82)          0.05d     14.7 ex     95 listings
-  Austere Garb (i82)             0.05d     14.7 ex     88 listings
-  Balanced Longsword (i82)       0.05d     14.7 ex    274 listings
-  Blacksteel Sabatons (i82)      0.05d     14.7 ex    170 listings
-  Cryptic Crown (i82)            0.05d     14.7 ex    125 listings
-  Cryptic Leggings (i82)         0.05d     14.7 ex    114 listings
-  Dragonscale Boots (i82)        0.05d     14.7 ex    146 listings
-  Drakeskin Boots (i82)          0.05d     14.7 ex    237 listings
-  Dreaming Quarterstaff (i82)    0.05d     14.7 ex     49 listings
-  Extravagant Crossbow (i82)     0.05d     14.7 ex    187 listings
-  Feathered Raiment (i82)        0.05d     14.7 ex    129 listings
-  Flamberge (i82)                0.05d     14.7 ex    127 listings
-  Fortress Sabatons (i82)        0.05d     14.7 ex    107 listings
-  Freebooter Cap (i82)           0.05d     14.7 ex    146 listings
-  Gemini Crossbow (i82)          0.05d     14.7 ex    240 listings
-  Gladiatorial Helm (i82)        0.05d     14.7 ex    120 listings
-  Grinning Mask (i82)            0.05d     14.7 ex    128 listings
-  Heavy Trap (i82)               0.05d     14.7 ex    200 listings
-  Hook Trap (i82)                0.05d     14.7 ex    117 listings
-  Imperial Sword (i82)           0.05d     14.7 ex    130 listings
-  Intricate Crossbow (i82)       0.05d     14.7 ex     84 listings
-  Kalguuran Shortsword (i82)     0.05d     14.7 ex    153 listings
-  Lunar Quarterstaff (i82)       0.05d     14.7 ex    102 listings
-  Machete (i82)                  0.05d     14.7 ex     76 listings
-  Masterwork Trap (i82)          0.05d     14.7 ex    279 listings
-  Mechanised Trap (i82)          0.05d     14.7 ex    368 listings
-  Messer (i82)                   0.05d     14.7 ex    146 listings
-  Molten Shortsword (i82)        0.05d     14.7 ex    140 listings
-  Pearlescent Amulet (i82)       0.05d     14.7 ex    228 listings
-  Polished Bracers (i82)         0.05d     14.7 ex    117 listings
-  Razor Quarterstaff (i82)       0.05d     14.7 ex     92 listings
-  Sabre (i82)                    0.05d     14.7 ex     98 listings
-  Seastorm Mantle (i82)          0.05d     14.7 ex    106 listings
-  Shrine Sceptre (i82)           0.05d     14.7 ex    121 listings
-  Siege Crossbow (i82)           0.05d     14.7 ex    275 listings
-  Sinister Quarterstaff (i81)    0.05d     14.7 ex    464 listings
-  Sinister Quarterstaff (i82)    0.05d     14.7 ex    103 listings
-  Sleek Jacket (i82)             0.05d     14.7 ex    257 listings
-  Spiny Talisman (i82)           0.05d     14.7 ex     66 listings
-  Striking Quarterstaff (i82)    0.05d     14.7 ex     91 listings
-  Tasalian Focus (i82)           0.05d     14.7 ex    275 listings
-  Thane Mail (i82)               0.05d     14.7 ex    120 listings
-  Tyrant Blade (i82)             0.05d     14.7 ex    329 listings
-  Vampiric Sword (i82)           0.05d     14.7 ex    108 listings
-  Volant Quiver (i82)            0.05d     14.7 ex     76 listings
-  Voltaic Trap (i82)             0.05d     14.7 ex    126 listings
-  Wanderer Shoes (i82)           0.05d     14.7 ex     98 listings
-  Warlock Leggings (i82)         0.05d     14.7 ex    112 listings
+C  < 0.1d  (57)
+  Amphora Trap (i82)             0.10d     30.4 ex    112 listings
+  Lithe Blade (i82)              0.10d     30.4 ex     95 listings
+  Adherent Cuffs (i82)           0.05d     15.2 ex    119 listings
+  Ancestral Sword (i82)          0.05d     15.2 ex    436 listings
+  Arsonist's Trap (i82)          0.05d     15.2 ex     97 listings
+  Austere Garb (i82)             0.05d     15.2 ex     94 listings
+  Balanced Longsword (i82)       0.05d     15.2 ex    313 listings
+  Blacksteel Gauntlets (i82)     0.05d     15.2 ex     85 listings
+  Blacksteel Sabatons (i82)      0.05d     15.2 ex    103 listings
+  Corsair Coat (i82)             0.05d     15.2 ex    118 listings
+  Cryptic Crown (i82)            0.05d     15.2 ex    129 listings
+  Cryptic Leggings (i82)         0.05d     15.2 ex     72 listings
+  Dragonscale Boots (i82)        0.05d     15.2 ex    159 listings
+  Drakeskin Boots (i82)          0.05d     15.2 ex    266 listings
+  Dreaming Quarterstaff (i82)    0.05d     15.2 ex     47 listings
+  Extravagant Crossbow (i82)     0.05d     15.2 ex    199 listings
+  Feathered Raiment (i82)        0.05d     15.2 ex    100 listings
+  Flamberge (i82)                0.05d     15.2 ex    129 listings
+  Fortress Sabatons (i82)        0.05d     15.2 ex    117 listings
+  Freebooter Cap (i82)           0.05d     15.2 ex    158 listings
+  Gemini Crossbow (i82)          0.05d     15.2 ex    237 listings
+  Gladiatorial Helm (i82)        0.05d     15.2 ex     96 listings
+  Grinning Mask (i82)            0.05d     15.2 ex    140 listings
+  Guardian Bow (i82)             0.05d     15.2 ex     72 listings
+  Heavy Trap (i82)               0.05d     15.2 ex    224 listings
+  Hook Trap (i82)                0.05d     15.2 ex    124 listings
+  Imperial Sword (i82)           0.05d     15.2 ex    132 listings
+  Intricate Crossbow (i82)       0.05d     15.2 ex    112 listings
+  Kalguuran Shortsword (i82)     0.05d     15.2 ex    159 listings
+  Lunar Quarterstaff (i82)       0.05d     15.2 ex    106 listings
+  Machete (i82)                  0.05d     15.2 ex     86 listings
+  Masterwork Trap (i82)          0.05d     15.2 ex    275 listings
+  Mechanised Trap (i82)          0.05d     15.2 ex    374 listings
+  Messer (i82)                   0.05d     15.2 ex    146 listings
+  Molten Shortsword (i82)        0.05d     15.2 ex    145 listings
+  Pearlescent Amulet (i82)       0.05d     15.2 ex    219 listings
+  Polished Bracers (i82)         0.05d     15.2 ex    131 listings
+  Quickslip Shoes (i82)          0.05d     15.2 ex     82 listings
+  Razor Quarterstaff (i82)       0.05d     15.2 ex     96 listings
+  Sabre (i82)                    0.05d     15.2 ex    103 listings
+  Seastorm Mantle (i82)          0.05d     15.2 ex    110 listings
+  Secured Wraps (i82)            0.05d     15.2 ex     85 listings
+  Shrine Sceptre (i82)           0.05d     15.2 ex    127 listings
+  Siege Crossbow (i82)           0.05d     15.2 ex    299 listings
+  Sinister Quarterstaff (i81)    0.05d     15.2 ex    491 listings
+  Sinister Quarterstaff (i82)    0.05d     15.2 ex     99 listings
+  Sleek Jacket (i82)             0.05d     15.2 ex    243 listings
+  Spiny Talisman (i82)           0.05d     15.2 ex     79 listings
+  Striking Quarterstaff (i82)    0.05d     15.2 ex    106 listings
+  Tasalian Focus (i82)           0.05d     15.2 ex    263 listings
+  Thane Mail (i82)               0.05d     15.2 ex    134 listings
+  Tyrant Blade (i82)             0.05d     15.2 ex    354 listings
+  Vampiric Sword (i82)           0.05d     15.2 ex    112 listings
+  Volant Quiver (i82)            0.05d     15.2 ex     56 listings
+  Voltaic Trap (i82)             0.05d     15.2 ex    132 listings
+  Wanderer Shoes (i82)           0.05d     15.2 ex    126 listings
+  Warlock Leggings (i82)         0.05d     15.2 ex    128 listings
 
 -  no listings  (1)
   Dousing Charm (i82)
 
 Moves since last run
-  ↑ Gold Ring (i82)              A -> S   (now 1.00d)
-  ↑ Lumen Mace (i82)             C -> B   (now 0.21d)
-  ↑ Ritual Dagger (i82)          C -> B   (now 0.15d)
-  ↓ Ancestral Tiara (i82)        A -> B   (now 0.36d)
-  ↓ Assassin Garb (i82)          A -> B   (now 0.21d)
-  ↓ Plate Piercer (i82)          A -> B   (now 0.21d)
-  ↓ Solar Amulet (i82)           A -> B   (now 0.26d)
-  ↓ Dousing Charm (i82)          B -> -   (now none)
+  ↓ Sandsworn Sandals (i82)      S -> A   (now 0.51d)
+  ↓ Stone Charm (i82)            S -> A   (now 0.66d)
+  ↓ Thawing Charm (i82)          S -> A   (now 0.51d)
+  ↓ Blacksteel Gauntlets (i82)   B -> C   (now 0.05d)
+  ↓ Guardian Bow (i82)           B -> C   (now 0.05d)
+  ↓ Quickslip Shoes (i82)        B -> C   (now 0.05d)
+  ↓ Secured Wraps (i82)          B -> C   (now 0.05d)
