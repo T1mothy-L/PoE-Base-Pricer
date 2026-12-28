@@ -1,570 +1,570 @@
 {
   "rates_to_exalt": {
     "exalted": 1.0,
-    "chaos": 17.016215685311593,
-    "divine": 384.313270720506,
-    "annul": 146.6866818130997
+    "chaos": 16.928785267168646,
+    "divine": 379.6009855821928,
+    "annul": 144.17704970444348
   },
   "items": [
     {
       "base": "Ultimate Life Flask",
       "min_ilvl": 83,
-      "median_exalts": 119.11350979718115
+      "median_exalts": 84.64392633584323
     },
     {
       "base": "Ultimate Mana Flask",
       "min_ilvl": 83,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Slipstrike Vest",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Corsair Coat",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Sleek Jacket",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Vile Robe",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 50.786355801505934
     },
     {
       "base": "Drakeskin Boots",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Dragonscale Boots",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Quickslip Shoes",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Daggerfoot Shoes",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Luxurious Slippers",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Sandsworn Sandals",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Sekhema Sandals",
       "min_ilvl": 82,
-      "median_exalts": 119.11350979718115
+      "median_exalts": 84.64392633584323
     },
     {
       "base": "Secured Wraps",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Sirenscale Gloves",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Adherent Cuffs",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Grinning Mask",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Ancestral Tiara",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 50.786355801505934
     },
     {
       "base": "Solar Amulet",
       "min_ilvl": 82,
-      "median_exalts": 170.16215685311593
+      "median_exalts": 118.50149687018052
     },
     {
       "base": "Gold Amulet",
       "min_ilvl": 82,
-      "median_exalts": 238.2270195943623
+      "median_exalts": 237.00299374036103
     },
     {
       "base": "Gold Amulet",
       "min_ilvl": 81,
-      "median_exalts": 85.08107842655797
+      "median_exalts": 84.64392633584323
     },
     {
       "base": "Pearlescent Amulet",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Heavy Belt",
       "min_ilvl": 82,
-      "median_exalts": 68.06486274124637
+      "median_exalts": 84.64392633584323
     },
     {
       "base": "Utility Belt",
       "min_ilvl": 82,
-      "median_exalts": 51.04864705593478
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Prismatic Ring",
       "min_ilvl": 82,
-      "median_exalts": 68.06486274124637
+      "median_exalts": 135.43028213734917
     },
     {
       "base": "Stone Charm",
       "min_ilvl": 82,
-      "median_exalts": 68.06486274124637
+      "median_exalts": 101.57271160301187
     },
     {
       "base": "Dousing Charm",
       "min_ilvl": 82,
-      "median_exalts": 85.08107842655797
+      "median_exalts": 135.43028213734917
     },
     {
       "base": "Thawing Charm",
       "min_ilvl": 82,
-      "median_exalts": 51.04864705593478
+      "median_exalts": 101.57271160301187
     },
     {
       "base": "Golden Charm",
       "min_ilvl": 82,
-      "median_exalts": 102.09729411186956
+      "median_exalts": 135.43028213734917
     },
     {
       "base": "Gold Ring",
       "min_ilvl": 82,
-      "median_exalts": 289.27566665029707
+      "median_exalts": 220.07420847319239
     },
     {
       "base": "Ruby Ring",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Sapphire Ring",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Topaz Ring",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Visceral Quiver",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Primed Quiver",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Toxic Quiver",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Volant Quiver",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Warmonger Bow",
       "min_ilvl": 82,
-      "median_exalts": 85.08107842655797
+      "median_exalts": 220.07420847319239
     },
     {
       "base": "Guardian Bow",
       "min_ilvl": 82,
-      "median_exalts": 51.04864705593478
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Obliterator Bow",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Gemini Crossbow",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Siege Crossbow",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Spiny Talisman",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Dreaming Quarterstaff",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Lunar Quarterstaff",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Razor Quarterstaff",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Sinister Quarterstaff",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Sinister Quarterstaff",
       "min_ilvl": 81,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Amethyst Ring",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Flanged Mace",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Striking Quarterstaff",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Wanderer Shoes",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Shrine Sceptre",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Greatsword",
       "min_ilvl": 82,
-      "median_exalts": 476.4540391887246
+      "median_exalts": 558.6499138165653
     },
     {
       "base": "Greatsword",
       "min_ilvl": 81,
-      "median_exalts": 85.08107842655797
+      "median_exalts": 84.64392633584323
     },
     {
       "base": "Infernal Crossbow",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Assassin Garb",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Holy Longsword",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Ornate Longsword",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Plate Piercer",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Warbow",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Ritual Dagger",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Khanda",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Spectral Kris",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Balanced Longsword",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Ornate Knife",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Flamberge",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Lithe Blade",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Amphora Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Intricate Crossbow",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Extravagant Crossbow",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Honed Dagger",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Storm Dagger",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Crescent Dagger",
       "min_ilvl": 82,
-      "median_exalts": 34.032431370623186
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Tyrant Blade",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Abyssal Cuirass",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Sabre",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Kalguuran Shortsword",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Machete",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Vampiric Sword",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Messer",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Imperial Sword",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Molten Shortsword",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Ancestral Sword",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Lethal Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Arsonist's Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Hook Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Heavy Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Voltaic Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Masterwork Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Mechanised Trap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Midnight Dirk",
       "min_ilvl": 82,
-      "median_exalts": 51.04864705593478
+      "median_exalts": 84.64392633584323
     },
     {
       "base": "Lumen Mace",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Tasalian Focus",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Imperial Greathelm",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Freebooter Cap",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Gladiatorial Helm",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Cryptic Crown",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Warlord Cuirass",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Feathered Raiment",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Thane Mail",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Seastorm Mantle",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Austere Garb",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Massive Mitts",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 33.85757053433729
     },
     {
       "base": "Polished Bracers",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Blacksteel Gauntlets",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Tasalian Greaves",
       "min_ilvl": 82,
-      "median_exalts": 68.06486274124637
+      "median_exalts": 50.786355801505934
     },
     {
       "base": "Blacksteel Sabatons",
       "min_ilvl": 82,
-      "median_exalts": 85.08107842655797
+      "median_exalts": 50.786355801505934
     },
     {
       "base": "Cryptic Leggings",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Vaal Greaves",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Fortress Sabatons",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     },
     {
       "base": "Warlock Leggings",
       "min_ilvl": 82,
-      "median_exalts": 17.016215685311593
+      "median_exalts": 16.928785267168646
     }
   ]
 }
